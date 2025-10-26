@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/contest_platform?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: vyn8uy5z
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # automatically creates/updates tables
+    show-sql: true
+    properties:
+      hibernate:
+      format_sql: true
+
+server:
+  port: 8080
+
+judge0:
+  api:
+    url: https://judge0-ce.p.rapidapi.com
+    key: c6445081bfmsh5d563c9c5274dddp1dc2c4jsnd9630d7c57ff   # optional if using RapidAPI

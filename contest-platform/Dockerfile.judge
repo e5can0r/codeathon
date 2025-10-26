@@ -1,0 +1,18 @@
+# Custom Judge Execution Environment
+# Supports Java code execution with resource limits
+
+FROM openjdk:21-slim
+
+# timeout command is already available in coreutils (pre-installed)
+
+# Create execution directory
+RUN mkdir -p /judge/workdir
+WORKDIR /judge/workdir
+
+# Set resource limits (can be overridden at runtime)
+ENV TIMEOUT_SECONDS=5
+ENV MAX_MEMORY_MB=256
+
+# Entry point for code execution
+# Usage: docker run -v /path/to/code:/judge/workdir judge-image
+ENTRYPOINT ["/bin/bash"]
